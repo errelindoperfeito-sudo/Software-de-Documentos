@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caderno do Mestre</title><meta name="theme-color" content="#121418">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-m="edit">
+<aside class="sidebar">
+ <div class="brand">Caderno do Mestre</div>
+ <div class="bar"><button id="nf" class="btn">Nova pasta</button><button id="nd" class="btn">Novo documento</button></div>
+ <p id="loc"></p>
+ <nav id="tree" aria-label="Pastas e documentos"></nav>
+ <div class="foot"><small id="use"></small>
+  <div class="bar"><button id="exp" class="btn">Backup .zip</button><label class="btn">Importar<input id="imp" type="file" accept=".zip,.json,application/zip,application/json" hidden></label></div></div>
+</aside>
+<div class="scrim" onclick="document.body.classList.remove('sb')"></div>
+<main>
+ <header>
+  <button id="menu" class="btn" aria-label="Abrir ou fechar menu">☰</button>
+  <div class="seg dc"><button data-m="edit">Editar</button><button data-m="view">Visualizar</button></div>
+  <span id="st" class="dc"></span>
+  <label class="btn dc">Imagem<input id="img" type="file" accept="image/*" hidden></label><button id="copy" class="btn dc">Copiar</button><button id="save" class="btn dc">Salvar</button>
+ </header>
+ <section id="doc" hidden>
+  <input id="title" placeholder="Título do documento" aria-label="Título">
+  <div class="panes"><textarea id="ed" placeholder="Escreva aqui…"></textarea><article id="pv"></article></div>
+ </section>
+ <section id="empty"><h1>Nenhum documento aberto</h1><p>Crie ou escolha um documento no menu.</p>
+<pre>**negrito**   *itálico*
+# Título grande
+## Título médio
+### Título pequeno
+- item de lista
+![](img:…)  imagem (botão Imagem)
+[texto](#…)  link (botão 🔗 do menu)</pre></section>
+</main>
+<div id="toast" role="status"></div>
+<script src="js/app.js"></script>
+</body></html>
