@@ -3,25 +3,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caderno do Mestre</title><meta name="theme-color" content="#121418">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>try{document.documentElement.dataset.t=localStorage.getItem("caderno-tema")||"padrao"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@400;600&family=Creepster&family=Crimson+Pro:wght@400;600&family=Marcellus&family=Nunito:wght@400;700&family=Orbitron:wght@500;700&family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css"></head>
 <body data-m="edit">
 <aside class="sidebar">
  <div class="brand">Caderno do Mestre</div>
  <div class="bar"><button id="nf" class="btn">Nova pasta</button><button id="nd" class="btn">Novo documento</button></div>
+ <input id="q" type="search" placeholder="Buscar em tudo…" aria-label="Buscar">
  <p id="loc"></p>
  <nav id="tree" aria-label="Pastas e documentos"></nav>
- <div class="foot"><small id="use"></small>
+ <div class="foot"><small id="use"></small><small id="bk"></small>
+  <div class="bar"><button id="trb" class="btn">🗑 Lixeira</button></div>
   <div class="bar"><button id="exp" class="btn">Backup .zip</button><label class="btn">Importar<input id="imp" type="file" accept=".zip,.json,application/zip,application/json" hidden></label></div></div>
 </aside>
 <div class="scrim" onclick="document.body.classList.remove('sb')"></div>
 <main>
  <header>
   <button id="menu" class="btn" aria-label="Abrir ou fechar menu">☰</button>
+  <button id="thm" class="btn" aria-haspopup="true">🎨 Tema</button><button id="tlb" class="btn" aria-haspopup="true">🎲 Mesa</button>
   <div class="seg dc"><button data-m="edit">Editar</button><button data-m="view">Visualizar</button></div>
   <span id="st" class="dc"></span>
   <label class="btn dc">Imagem<input id="img" type="file" accept="image/*" hidden></label><button id="copy" class="btn dc">Copiar</button><button id="save" class="btn dc">Salvar</button>
  </header>
  <section id="doc" hidden>
+  <div id="ac" hidden></div>
   <input id="title" placeholder="Título do documento" aria-label="Título">
   <div class="panes"><textarea id="ed" placeholder="Escreva aqui…"></textarea><article id="pv"></article></div>
  </section>
@@ -31,9 +38,21 @@
 ## Título médio
 ### Título pequeno
 - item de lista
+- [ ] checklist
+/r 2d6+3  (Enter rola o dado)
+[[  busca um link
 ![](img:…)  imagem (botão Imagem)
 [texto](#…)  link (botão 🔗 do menu)</pre></section>
 </main>
+<div id="tl" hidden aria-label="Ferramentas de mesa">
+ <h3>🎲 Dados</h3><div class="dq"></div>
+ <div class="dr"><input id="dx" placeholder="2d6+3 · 2d20kh1" aria-label="Expressão de dados"><button class="btn" data-a="rl">Rolar</button></div>
+ <div id="lg"></div><button class="btn" id="insb" data-a="ins">Inserir último no texto</button>
+ <h3>⚔ Iniciativa <small id="rd"></small></h3><div id="il"></div>
+ <div class="dr"><input id="in" placeholder="Nome"><input id="iv" type="number" placeholder="Valor"><button class="btn" data-a="ia">+</button></div>
+ <div class="dr"><button class="btn" data-a="nx">Próximo turno</button><button class="btn" data-a="ic">Limpar</button></div>
+</div>
+<div id="tm" hidden role="menu" aria-label="Temas"></div>
 <div id="toast" role="status"></div>
 <script src="js/app.js"></script>
 </body></html>
